@@ -22,9 +22,9 @@ import (
 	"reflect"
 	"time"
 
+	"github.com/chr-fritz/knx-go/knx"
+	"github.com/chr-fritz/knx-go/knx/dpt"
 	"github.com/prometheus/client_golang/prometheus"
-	"github.com/vapourismo/knx-go/knx"
-	"github.com/vapourismo/knx-go/knx/dpt"
 )
 
 type Listener interface {

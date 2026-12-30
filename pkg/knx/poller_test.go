@@ -19,11 +19,11 @@ import (
 	"testing"
 	"time"
 
+	"github.com/chr-fritz/knx-go/knx"
+	"github.com/chr-fritz/knx-go/knx/cemi"
 	"github.com/golang/mock/gomock"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/stretchr/testify/assert"
-	"github.com/vapourismo/knx-go/knx"
-	"github.com/vapourismo/knx-go/knx/cemi"
 )
 
 func Test_getMetricsToPoll(t *testing.T) {

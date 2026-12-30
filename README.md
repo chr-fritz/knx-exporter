@@ -191,7 +191,7 @@ three valid forms:
 - Free structure `123`
 
 You can find more information about the formatting of group addresses here:
-[cemi@v0.0 NewGroupAddrString](https://pkg.go.dev/github.com/vapourismo/knx-go/knx/cemi@v0.0.0-20230307194121-5fc424ba6886#NewGroupAddrString)
+[cemi NewGroupAddrString](https://pkg.go.dev/github.com/chr-fritz/knx-go/knx/cemi#NewGroupAddrString)
 
 Next it defines the actual information for a single group address:
 
@@ -199,7 +199,7 @@ Next it defines the actual information for a single group address:
   [prometheus metrics names](https://prometheus.io/docs/practices/naming/#metric-names).
 - `DPT` The knx data point type. This defines how the KNX Prometheus Exporter will interpret the
   payload of received telegrams. All available data point types can be found here:
-  [knx dpt](https://pkg.go.dev/github.com/vapourismo/knx-go@v0.0.0-20230307194121-5fc424ba6886/knx/dpt)
+  [knx dpt](https://pkg.go.dev/github.com/chr-fritz/knx-go/knx/dpt)
 - `Export` Can be either `true` or `false`. Allows to disable exporting the group address as value.
 - `MetricType` defines the type of the exported metric. Can be either `counter` or `gauge`. See
   [Prometheus documentation counter vs. gauge](https://prometheus.io/docs/practices/instrumentation/#counter-vs-gauge-summary-vs-histogram)

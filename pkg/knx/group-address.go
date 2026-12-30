@@ -18,7 +18,7 @@ import (
 	"encoding/json"
 	"strings"
 
-	"github.com/vapourismo/knx-go/knx/cemi"
+	"github.com/chr-fritz/knx-go/knx/cemi"
 )
 
 // GroupAddress defines a single group address. It do not contain any additional information about purpose, data types

@@ -20,9 +20,9 @@ import (
 	"math"
 	"time"
 
+	"github.com/chr-fritz/knx-go/knx"
+	"github.com/chr-fritz/knx-go/knx/cemi"
 	"github.com/prometheus/client_golang/prometheus"
-	"github.com/vapourismo/knx-go/knx"
-	"github.com/vapourismo/knx-go/knx/cemi"
 )
 
 // Poller defines the interface for active polling for metrics values against the knx system.

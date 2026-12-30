@@ -21,8 +21,8 @@ import (
 	"fmt"
 	"log/slog"
 
+	"github.com/chr-fritz/knx-go/knx"
 	"github.com/prometheus/client_golang/prometheus"
-	"github.com/vapourismo/knx-go/knx"
 )
 
 type MetricsExporter interface {

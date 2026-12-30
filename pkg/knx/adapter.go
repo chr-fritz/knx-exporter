@@ -18,8 +18,8 @@ package knx
 
 import (
 	"fmt"
-	"github.com/vapourismo/knx-go/knx"
-	"github.com/vapourismo/knx-go/knx/util"
+	"github.com/chr-fritz/knx-go/knx"
+	"github.com/chr-fritz/knx-go/knx/util"
 	"log/slog"
 )
 
@@ -30,7 +30,7 @@ type GroupClient interface {
 	Close()
 }
 
-// DPT is wrapper interface for all types under github.com/vapourismo/knx-go/knx/dpt to simplifies working with them.
+// DPT is wrapper interface for all types under github.com/chr-fritz/knx-go/knx/dpt to simplifies working with them.
 type DPT interface {
 	Pack() []byte
 	Unpack(data []byte) error

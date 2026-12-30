@@ -19,9 +19,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/chr-fritz/knx-go/knx"
+	"github.com/chr-fritz/knx-go/knx/cemi"
 	"github.com/stretchr/testify/assert"
-	"github.com/vapourismo/knx-go/knx"
-	"github.com/vapourismo/knx-go/knx/cemi"
 )
 
 func TestReadConfig(t *testing.T) {

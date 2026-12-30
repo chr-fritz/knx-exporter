@@ -18,7 +18,7 @@ import (
 	"encoding/json"
 	"strings"
 
-	"github.com/vapourismo/knx-go/knx/cemi"
+	"github.com/chr-fritz/knx-go/knx/cemi"
 )
 
 // PhysicalAddress defines an individual address of a knx device.
