@@ -145,6 +145,19 @@ func unpackEvent(event knx.GroupEvent, addr *GroupAddressConfig) (DPT, error) {
 }
 
 func extractAsFloat64(value dpt.DatapointValue) (float64, error) {
+	switch v := value.(type) {
+	case *dpt.DPT_10001:
+		return secondsSinceMidnight(v), nil
+	case *dpt.DPT_11001:
+		return unixTimeOfDate(v), nil
+	case *dpt.DPT_19001:
+		return unixTimeOfDateTime(v)
+	default:
+		return extractScalarAsFloat64(value)
+	}
+}
+
+func extractScalarAsFloat64(value dpt.DatapointValue) (float64, error) {
 	typedValue := reflect.ValueOf(value).Elem()
 	kind := typedValue.Kind()
 	if kind == reflect.Bool {
