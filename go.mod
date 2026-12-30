@@ -19,7 +19,7 @@ go 1.26.0
 toolchain go1.26.5
 
 require (
-	github.com/chr-fritz/knx-go v0.0.0-20261230183315-1155ecc7d31e
+	github.com/chr-fritz/knx-go v0.1.0
 	github.com/coreos/go-systemd/v22 v22.8.0
 	github.com/ghodss/yaml v1.0.0
 	github.com/golang/mock v1.6.0
