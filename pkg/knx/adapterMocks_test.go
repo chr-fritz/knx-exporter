@@ -7,8 +7,8 @@ package knx
 import (
 	reflect "reflect"
 
+	knx "github.com/chr-fritz/knx-go/knx"
 	gomock "github.com/golang/mock/gomock"
-	knx "github.com/vapourismo/knx-go/knx"
 )
 
 // MockGroupClient is a mock of GroupClient interface.

@@ -19,6 +19,7 @@ go 1.26.0
 toolchain go1.26.5
 
 require (
+	github.com/chr-fritz/knx-go v0.0.0-20261230181549-0b1fdb3a5ff0
 	github.com/coreos/go-systemd/v22 v22.8.0
 	github.com/ghodss/yaml v1.0.0
 	github.com/golang/mock v1.6.0
@@ -29,7 +30,6 @@ require (
 	github.com/spf13/pflag v1.1.0
 	github.com/spf13/viper v1.21.0
 	github.com/stretchr/testify v1.12.1
-	github.com/vapourismo/knx-go v0.0.0-20260813172143-02e535310602
 )
 
 require (

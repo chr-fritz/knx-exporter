@@ -22,8 +22,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/chr-fritz/knx-go/knx"
 	"github.com/ghodss/yaml"
-	"github.com/vapourismo/knx-go/knx"
 )
 
 // Config defines the structure of the configuration file which defines which
