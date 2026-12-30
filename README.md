@@ -224,6 +224,24 @@ Next it defines the actual information for a single group address:
 - `Labels` are additional information for a specific time series. A common usage of labels could be
   a label `room` which identifies the room for a metric `current_temperature`.
 
+#### Date and time values
+
+Prometheus only stores numbers. The exporter therefore converts the date and time types:
+
+| DPT    | Exported value                                      |
+|--------|-----------------------------------------------------|
+| 10.001 | Seconds since midnight                              |
+| 11.001 | Unix time in seconds of 00:00 on that day           |
+| 19.001 | Unix time in seconds                                |
+
+KNX transmits the local time without a time zone. For 11.001 and 19.001 the exporter uses the time
+zone of its own process. Set the environment variable `TZ`, for example to `Europe/Berlin`, if it
+differs from the one of your KNX installation. This is always necessary in the Docker image, which
+otherwise uses UTC.
+
+Telegrams of type 19.001 without a year, date or time, or with the fault flag set, are not exported.
+The exporter logs a warning instead.
+
 ### Running the exporter
 
 To run the metrics export just run the following command:

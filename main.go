@@ -14,7 +14,11 @@
 
 package main
 
-import "github.com/chr-fritz/knx-exporter/cmd"
+import (
+	_ "time/tzdata" // the Docker image is built from scratch and has no zoneinfo files
+
+	"github.com/chr-fritz/knx-exporter/cmd"
+)
 
 func main() {
 	cmd.Execute()
