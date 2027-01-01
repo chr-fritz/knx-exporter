@@ -16,7 +16,9 @@ package knx
 
 import (
 	"encoding/xml"
+	"errors"
 	"fmt"
+	"io"
 	"log/slog"
 	"os"
 	"regexp"
@@ -53,13 +55,17 @@ func writeConfig(cfg Config, target string) error {
 	if err != nil {
 		return fmt.Errorf("can not create file %s: %s", target, err)
 	}
-	defer utils.Close(targetFile)
 
-	_, err = targetFile.Write(data)
+	err = writeAndClose(targetFile, data)
 	if err != nil {
 		return fmt.Errorf("can not write config into %s: %s", target, err)
 	}
 	return nil
+}
+
+func writeAndClose(target io.WriteCloser, data []byte) error {
+	_, err := target.Write(data)
+	return errors.Join(err, target.Close())
 }
 
 func parseExport(src string) (export.GroupAddressExport, error) {

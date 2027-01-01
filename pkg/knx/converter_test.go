@@ -15,6 +15,7 @@
 package knx
 
 import (
+	"errors"
 	"os"
 	"testing"
 
@@ -60,6 +61,56 @@ func TestConvertGroupAddresses(t *testing.T) {
 			assert.NoError(t, err)
 
 			assert.JSONEq(t, string(expected), string(actual))
+		})
+	}
+}
+
+type fakeWriteCloser struct {
+	writeErr error
+	closeErr error
+
+	written    []byte
+	closeCalls int
+}
+
+func (f *fakeWriteCloser) Write(p []byte) (int, error) {
+	if f.writeErr != nil {
+		return 0, f.writeErr
+	}
+	f.written = append(f.written, p...)
+	return len(p), nil
+}
+
+func (f *fakeWriteCloser) Close() error {
+	f.closeCalls++
+	return f.closeErr
+}
+
+func Test_writeAndClose(t *testing.T) {
+	errWrite := errors.New("write failed")
+	errClose := errors.New("close failed")
+
+	tests := []struct {
+		name        string
+		writeErr    error
+		closeErr    error
+		wantWritten string
+		wantErr     error
+	}{
+		{"write_and_close_succeed", nil, nil, "config", nil},
+		{"close_fails", nil, errClose, "config", errClose},
+		{"write_fails", errWrite, nil, "", errWrite},
+		{"write_and_close_fail", errWrite, errClose, "", errWrite},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			target := &fakeWriteCloser{writeErr: tt.writeErr, closeErr: tt.closeErr}
+
+			err := writeAndClose(target, []byte("config"))
+
+			assert.ErrorIs(t, err, tt.wantErr)
+			assert.Equal(t, tt.wantWritten, string(target.written))
+			assert.Equal(t, 1, target.closeCalls)
 		})
 	}
 }
