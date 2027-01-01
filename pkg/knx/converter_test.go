@@ -75,6 +75,14 @@ func Test_normalizeMetricName(t *testing.T) {
 		{"eine gültige ga", "eine_gueltige_ga", false},
 		{"ÄÜÖäüöß", "AeUeOeaeueoess", false},
 		{"6_asdf", "", true},
+
+		{"Licht Kueche\nEG", "Licht_Kueche_EG", false},
+		{"Licht Kueche\r\nEG", "Licht_Kueche__EG", false},
+		{"Licht\nEG", "Licht_EG", false},
+		{"Licht Küche\n1 OG", "Licht_Kueche_1_OG", false},
+		{"Küche\n1 OG", "Kueche_1_OG", false},
+		{"Licht\n", "Licht_", false},
+		{"1\nfoo", "", true},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
