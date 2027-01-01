@@ -17,6 +17,7 @@ package knx
 import (
 	"errors"
 	"os"
+	"syscall"
 	"testing"
 
 	"github.com/ghodss/yaml"
@@ -113,6 +114,17 @@ func Test_writeAndClose(t *testing.T) {
 			assert.Equal(t, 1, target.closeCalls)
 		})
 	}
+}
+
+func Test_writeConfig_returnsWriteError(t *testing.T) {
+	const fullDevice = "/dev/full"
+	if _, err := os.Stat(fullDevice); err != nil {
+		t.Skip("needs a device that fails every write: " + err.Error())
+	}
+
+	err := writeConfig(Config{}, fullDevice)
+
+	assert.ErrorIs(t, err, syscall.ENOSPC)
 }
 
 func Test_normalizeMetricName(t *testing.T) {
