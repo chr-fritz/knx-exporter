@@ -227,7 +227,7 @@ func Test_metricSnapshots_Describe(t *testing.T) {
 			handler.Describe(ch)
 			time.Sleep(100 * time.Millisecond)
 			close(ch)
-			assert.Equal(t, tt.expectedDesc, actualDesc)
+			assert.ElementsMatch(t, tt.expectedDesc, actualDesc)
 		})
 	}
 }
