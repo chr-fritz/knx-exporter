@@ -58,7 +58,7 @@ func writeConfig(cfg Config, target string) error {
 
 	err = writeAndClose(targetFile, data)
 	if err != nil {
-		return fmt.Errorf("can not write config into %s: %s", target, err)
+		return fmt.Errorf("can not write config into %s: %w", target, err)
 	}
 	return nil
 }
