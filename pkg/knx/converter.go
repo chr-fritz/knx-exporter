@@ -141,20 +141,17 @@ func normalizeMetricName(name string) (string, error) {
 	return normalized, nil
 }
 
-var dptRegex = regexp.MustCompilePOSIX("(DPT|DPST)-([0-9]{1,2})(-([0-9]{1,3}))?")
+// KNX 03_07_02 defines both numbers as 16 bit, and the KNX XML schema allows a space-separated list of types.
+// Not the POSIX variant: its anchors match at every line break, so a malformed value could pass.
+var dptRegex = regexp.MustCompile("^(DPT|DPST)-([0-9]{1,5})(-([0-9]{1,5}))?( |$)")
 
 func normalizeDPTs(dpt string) (string, error) {
-	if !dptRegex.MatchString(dpt) {
-		return "", fmt.Errorf("data type \"%s\" is not a valid knx type", dpt)
-	}
 	matches := dptRegex.FindStringSubmatch(dpt)
-
-	if len(matches) != 5 {
-		return "", fmt.Errorf("invalid match found")
+	if matches == nil {
+		return "", fmt.Errorf("data type \"%s\" is not a valid knx type", dpt)
 	}
 	if matches[4] == "" {
 		return fmt.Sprintf("%s.*", matches[2]), nil
 	}
 	return fmt.Sprintf("%s.%03s", matches[2], matches[4]), nil
-
 }

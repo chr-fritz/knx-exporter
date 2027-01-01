@@ -110,6 +110,28 @@ func Test_normalizeDPTs(t *testing.T) {
 		{"DPT-7", "DPT-7", "7.*", false},
 		{"DPT-9", "DPT-9", "9.*", false},
 		{"invalid", "DPT9", "", true},
+
+		{"main_type_with_three_digits", "DPST-232-600", "232.600", false},
+		{"main_type_with_three_digits_without_subtype", "DPT-232", "232.*", false},
+		{"main_type_251_with_subtype", "DPST-251-600", "251.600", false},
+		{"main_type_with_five_digits", "DPT-65535", "65535.*", false},
+
+		{"subtype_with_four_digits", "DPST-14-1200", "14.1200", false},
+		{"subtype_with_five_digits", "DPST-14-65535", "14.65535", false},
+		{"subtype_with_two_digits_is_padded", "DPST-14-19", "14.019", false},
+
+		{"first_of_several_types_with_three_digit_main_type", "DPST-232-600 DPST-1-1", "232.600", false},
+		{"first_of_several_types_with_subtype", "DPST-1-1 DPT-1", "1.001", false},
+		{"first_of_several_types_without_subtype", "DPT-1 DPST-1-1", "1.*", false},
+
+		{"malformed_trailing_characters", "DPST-1-1abc", "", true},
+		{"malformed_leading_characters", "xDPST-1-1", "", true},
+		{"malformed_main_type_with_six_digits", "DPT-123456", "", true},
+		{"malformed_subtype_with_six_digits", "DPST-1-123456", "", true},
+		{"malformed_first_type_before_valid_type", "DPST-1-1abc DPST-1-1", "", true},
+		{"malformed_line_before_valid_type", "garbage\nDPST-1-1", "", true},
+		{"malformed_line_after_valid_type", "DPST-1-1\nabc", "", true},
+		{"malformed_empty_string", "", "", true},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
