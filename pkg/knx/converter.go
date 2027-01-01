@@ -121,8 +121,8 @@ func convertAddresses(groupAddresses []export.GroupAddress) map[GroupAddress]*Gr
 	return addressConfigs
 }
 
-var validMetricRegex = regexp.MustCompilePOSIX("^[a-zA-Z_:][a-zA-Z0-9_:]*$")
-var replaceMetricRegex = regexp.MustCompilePOSIX("[^a-zA-Z0-9_:]")
+var validMetricRegex = regexp.MustCompile("^[a-zA-Z_:][a-zA-Z0-9_:]*$")
+var replaceMetricRegex = regexp.MustCompile("[^a-zA-Z0-9_:]")
 var latin1Replacer = strings.NewReplacer("Ä", "Ae", "Ü", "Ue", "Ö", "Oe", "ä", "ae", "ü", "ue", "ö", "oe", "ß", "ss")
 
 func normalizeMetricName(name string) (string, error) {
