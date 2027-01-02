@@ -10,15 +10,8 @@ on:
       - 'main.go'
       - 'go.mod'
       - 'go.sum'
-  pull_request:
-    paths:
-      - '.github/workflows/**'
-      - 'cmd/**'
-      - 'pkg/**'
-      - 'version/**'
-      - 'main.go'
-      - 'go.mod'
-      - 'go.sum'
+  # Without a path filter, because main requires the build job and a skipped workflow blocks the merge.
+  pull_request: { }
   workflow_dispatch: { }
 
 permissions:
