@@ -17,6 +17,7 @@ package knx
 import (
 	"encoding/json"
 	"fmt"
+	"log/slog"
 	"net"
 	"os"
 	"strings"
@@ -123,6 +124,7 @@ func (rc RouterConfig) toKnxRouterConfig() (knx.RouterConfig, error) {
 		Interface:                iface,
 		MulticastLoopbackEnabled: rc.MulticastLoopbackEnabled,
 		PostSendPauseDuration:    rc.PostSendPauseDuration,
+		Logger:                   slog.Default(),
 	}, nil
 }
 
@@ -150,6 +152,7 @@ func (tc TunnelConfig) toKnxTunnelConfig() knx.TunnelConfig {
 		ResponseTimeout:   tc.ResponseTimeout,
 		SendLocalAddress:  tc.SendLocalAddress,
 		UseTCP:            tc.UseTCP,
+		Logger:            slog.Default(),
 	}
 }
 

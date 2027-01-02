@@ -15,6 +15,7 @@
 package knx
 
 import (
+	"log/slog"
 	"net"
 	"testing"
 	"time"
@@ -103,6 +104,17 @@ func TestConfig_NameForGa(t *testing.T) {
 	}
 }
 
+func TestConnectionConfigs_useLoggerConfiguredAtRuntime(t *testing.T) {
+	logger := slog.New(slog.DiscardHandler)
+	setDefaultLogger(t, logger)
+
+	assert.Same(t, logger, TunnelConfig{}.toKnxTunnelConfig().Logger)
+
+	routerConfig, err := RouterConfig{}.toKnxRouterConfig()
+	assert.NoError(t, err)
+	assert.Same(t, logger, routerConfig.Logger)
+}
+
 func TestTunnelConfig_toKnxTunnelConfig(t *testing.T) {
 	tests := []struct {
 		name              string
@@ -131,7 +143,9 @@ func TestTunnelConfig_toKnxTunnelConfig(t *testing.T) {
 				SendLocalAddress:  tt.SendLocalAddress,
 				UseTCP:            tt.UseTCP,
 			}
-			assert.Equalf(t, tt.want, tc.toKnxTunnelConfig(), "toKnxTunnelConfig()")
+			got := tc.toKnxTunnelConfig()
+			got.Logger = nil
+			assert.Equalf(t, tt.want, got, "toKnxTunnelConfig()")
 		})
 	}
 }
@@ -194,6 +208,7 @@ func TestRouterConfig_toKnxRouterConfig(t *testing.T) {
 			if !tt.wantErr(t, err, "toKnxRouterConfig()") {
 				return
 			}
+			got.Logger = nil
 			assert.Equalf(t, tt.want, got, "toKnxRouterConfig()")
 		})
 	}
