@@ -146,7 +146,7 @@ brews:
     skip_upload: auto
 
     test: |
-      system "#{bin}/knx-exporter --version"
+      assert_match version.to_s, shell_output("#{bin}/knx-exporter version")
     install: |
       bin.install "knx-exporter"
       bash_completion.install "completions/knx-exporter.bash" => "knx-exporter"
