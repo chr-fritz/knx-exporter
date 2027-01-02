@@ -216,18 +216,7 @@ func Test_metricSnapshots_Describe(t *testing.T) {
 				handler.AddSnapshot(snapshot)
 			}
 
-			ch := make(chan *prometheus.Desc)
-			actualDesc := make([]*prometheus.Desc, 0)
-			go func() {
-				for desc := range ch {
-					actualDesc = append(actualDesc, desc)
-				}
-			}()
-
-			handler.Describe(ch)
-			time.Sleep(100 * time.Millisecond)
-			close(ch)
-			assert.ElementsMatch(t, tt.expectedDesc, actualDesc)
+			assert.ElementsMatch(t, tt.expectedDesc, receiveAll(handler.Describe))
 		})
 	}
 }
@@ -264,18 +253,22 @@ func Test_metricSnapshots_Collect(t *testing.T) {
 				handler.AddSnapshot(snapshot)
 			}
 
-			ch := make(chan prometheus.Metric)
-			actualMetrics := make([]prometheus.Metric, 0)
-			go func() {
-				for desc := range ch {
-					actualMetrics = append(actualMetrics, desc)
-				}
-			}()
-
-			handler.Collect(ch)
-			time.Sleep(100 * time.Millisecond)
-			close(ch)
-			assert.Equal(t, tt.metrics, actualMetrics)
+			assert.Equal(t, tt.metrics, receiveAll(handler.Collect))
 		})
 	}
+}
+
+// receiveAll returns everything that send writes to its channel before it returns.
+func receiveAll[T any](send func(chan<- T)) []T {
+	ch := make(chan T)
+	go func() {
+		defer close(ch)
+		send(ch)
+	}()
+
+	received := make([]T, 0)
+	for item := range ch {
+		received = append(received, item)
+	}
+	return received
 }
