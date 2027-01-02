@@ -17,10 +17,7 @@ package knx
 //go:generate mockgen -destination=adapterMocks_test.go -package=knx -source=adapter.go
 
 import (
-	"fmt"
 	"github.com/chr-fritz/knx-go/knx"
-	"github.com/chr-fritz/knx-go/knx/util"
-	"log/slog"
 )
 
 // GroupClient is a super interface for the knx.GroupClient interface to also export the Close() function.
@@ -36,14 +33,4 @@ type DPT interface {
 	Unpack(data []byte) error
 	Unit() string
 	String() string
-}
-
-func init() {
-	util.Logger = knxLogger{}
-}
-
-type knxLogger struct{}
-
-func (l knxLogger) Printf(format string, args ...interface{}) {
-	slog.Debug(fmt.Sprintf(format, args...))
 }
