@@ -205,8 +205,13 @@ func TestPoller_receivesWhileSendWaits(t *testing.T) {
 		t.Fatal("the poller sent no read request")
 	}
 
+	telegram := knx.GroupEvent{Command: knx.GroupWrite, Destination: cemi.GroupAddr(1), Data: []byte{1}}
 	for range 3 {
-		client.inbound <- knx.GroupEvent{Command: knx.GroupWrite, Destination: cemi.GroupAddr(1), Data: []byte{1}}
+		select {
+		case client.inbound <- telegram:
+		case <-time.After(awaitTimeout):
+			t.Fatal("no telegram was read while the poller waits")
+		}
 		select {
 		case got := <-snapshots:
 			assert.Equal(t, 1.0, got.value)
